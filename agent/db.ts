@@ -186,7 +186,6 @@ const groq = new OpenAI({
 });
 
   const profile = await getProfile(sessionId);
-  console.log('profile', profile)
 
   const response = await groq.chat.completions.create({
     model: "openai/gpt-oss-120b",
@@ -227,12 +226,10 @@ Return only fields to update or {}.
   });
 
   const raw = response.choices[0].message.content ?? "{}";
-  console.log('raw', raw)
 
   try {
     const facts = JSON.parse(raw);
     if (Object.keys(facts).length > 0) {
-      console.log('facts', facts)
       await updateProfile(sessionId, facts);
     }
   } catch {

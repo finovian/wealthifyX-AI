@@ -49,11 +49,13 @@ This is V1. It works. It also has rough edges — if you find one, open an issue
 
 | Layer | Tech |
 |---|---|
-| Framework | Next.js 14 (App Router) |
+| Framework | Next.js 16 (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS + shadcn/ui |
 | State | Zustand |
-| AI agent | OpenAI API + function calling |
+| AI agent | Function calling with `gpt-oss-120b` on Groq (OpenAI SDK) |
+| Retrieval | Gemini embeddings + pgvector on Neon |
+| Rate limiting | Upstash Redis |
 | Package manager | pnpm |
 | Deployment | Vercel |
 
@@ -62,11 +64,20 @@ This is V1. It works. It also has rough edges — if you find one, open an issue
 ## Local setup
 
 ```bash
-git clone https://github.com/finovian/wealthifyx.com
-cd wealthifyx.com
+git clone https://github.com/finovian/wealthifyX-AI
+cd wealthifyX-AI
 pnpm install
-cp .env.example .env.local
 pnpm dev
+```
+
+Add these to `.env.local` before running:
+
+```
+GROQ_API_KEY=
+GEMINI_API_KEY=
+NEON_DATABASE_URL=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
 ```
 
 Open [localhost:3000](http://localhost:3000)
@@ -82,18 +93,19 @@ wealthifyx.com/
 │   ├── ai/
 │   │   └── page.tsx              # AI advisor chat
 │   ├── api/
-│   │   └── agent/
+│   │   └── chat/
 │   │       └── route.ts          # Agent API endpoint
 │   └── tools/                    # Individual calculator pages
 ├── agent/
-│   ├── agent.ts                  # Claude loop + tool execution
+│   ├── agent.ts                  # Agent loop + tool execution
 │   └── tools.ts                  # Calculator math + tool definitions
 ├── components/
 │   ├── tools/                    # Calculator UI components
 │   └── chat/                     # Chat interface components
 ├── constants/                    # Calculator formulas (pure functions)
 └── lib/
-    └── analytics.ts
+    ├── analytics.ts
+    └── rateLimit.ts
 ```
 
 ---

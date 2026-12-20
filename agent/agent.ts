@@ -185,10 +185,7 @@ if (!embedding) {
   throw new Error("No embedding returned from the API");
 }
 
-  console.log('embeddingResponse.data[0].embedding', embeddingResponse.data[0].embedding)
-
   const docs = await searchDocuments(embedding, 3);
-  console.log('docs', docs)
   if (docs.length === 0) return "";
 
   return docs
@@ -206,7 +203,6 @@ export async function runAgent(
   const profile = await getProfile(sessionId);
 
   const context = await getRelevantContext(userMessage);
-  console.log('context', context)
   const messages: Message[] = [
     buildSystemMessage(profile, context),
     ...normalizeMessages(conversationHistory),
@@ -257,7 +253,7 @@ export async function runAgent(
       const parsedInput = safeParseJSON(toolCall.function.arguments);
 
       if (!parsedInput) {
-        console.error("Invalid tool arguments:", toolCall.function.arguments);
+        console.error("Invalid tool arguments:", name);
         continue;
       }
 
