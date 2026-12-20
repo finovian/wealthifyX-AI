@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   async redirects() {
     return [
       { source: '/tools/sip-calculator', destination: '/tools', permanent: true },

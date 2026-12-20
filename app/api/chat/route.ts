@@ -2,9 +2,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runAgent } from "@/agent/agent";
 import { saveMessage, getHistory, initDB } from "@/agent/db";
+import { isRateLimited } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (await isRateLimited(ip)) {
+      return NextResponse.json({ error: "Too many messages. Please wait a bit and try again." }, { status: 429 });
+    }
+
     const { message, sessionId, userId } = await req.json();
 
     if (!message || typeof message !== "string") {
